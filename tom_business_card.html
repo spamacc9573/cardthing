@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tom's Business Card</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #e8c97a;
+      --navy: #0D1B2A;
+      --navy-mid: #1A2E45;
+      --cream: #F5F0E8;
+      --text-muted: #8a9bb0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      padding: 40px 20px;
+    }
+
+    .card-wrapper {
+      perspective: 1000px;
+    }
+
+    .card {
+      width: 420px;
+      background: var(--navy);
+      border-radius: 18px;
+      padding: 44px 40px 36px;
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        0 30px 80px rgba(13, 27, 42, 0.25),
+        0 8px 24px rgba(13, 27, 42, 0.15);
+      animation: cardIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(30px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Decorative corner accent */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 160px; height: 160px;
+      background: radial-gradient(circle at top right, rgba(201,168,76,0.18), transparent 70%);
+      border-radius: 0 18px 0 0;
+    }
+
+    /* Bottom left subtle glow */
+    .card::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: -40px;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(201,168,76,0.07), transparent 70%);
+    }
+
+    .star-banner {
+      background: rgba(201,168,76,0.08);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 28px;
+      text-align: center;
+      animation: fadeUp 0.7s 0.05s both;
+    }
+
+    .stars {
+      font-size: 1.2rem;
+      color: var(--gold);
+      letter-spacing: 3px;
+      margin-bottom: 4px;
+    }
+
+    .star-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+
+    .tagline {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-style: italic;
+      letter-spacing: 0.03em;
+    }
+
+    .gold-rule {
+      width: 48px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border-radius: 2px;
+      margin-bottom: 24px;
+      animation: ruleIn 0.9s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes ruleIn {
+      from { width: 0; opacity: 0; }
+      to   { width: 48px; opacity: 1; }
+    }
+
+    .name {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: #fff;
+      letter-spacing: 0.01em;
+      line-height: 1.15;
+      margin-bottom: 4px;
+      animation: fadeUp 0.7s 0.15s both;
+    }
+
+    .title {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+      animation: fadeUp 0.7s 0.22s both;
+    }
+
+    .company {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      letter-spacing: 0.04em;
+      animation: fadeUp 0.7s 0.28s both;
+    }
+
+    .company span {
+      color: #b0c4d8;
+      font-weight: 500;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, rgba(201,168,76,0.35), transparent);
+      margin-bottom: 28px;
+      animation: fadeUp 0.7s 0.3s both;
+    }
+
+    .contacts {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      animation: fadeUp 0.7s both;
+    }
+
+    .contact-item:nth-child(1) { animation-delay: 0.35s; }
+    .contact-item:nth-child(2) { animation-delay: 0.42s; }
+
+    .icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--navy-mid);
+      border: 1px solid rgba(201,168,76,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .icon svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .contact-link {
+      text-decoration: none;
+      color: #c8d8e8;
+      font-size: 0.92rem;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .contact-link::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -2px;
+      width: 0; height: 1px;
+      background: var(--gold-light);
+      transition: width 0.25s ease;
+    }
+
+    .contact-item:hover .icon {
+      background: rgba(201,168,76,0.12);
+      border-color: var(--gold);
+    }
+
+    .contact-item:hover .contact-link {
+      color: #fff;
+    }
+
+    .contact-item:hover .contact-link::after {
+      width: 100%;
+    }
+
+    .vehicle-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 14px;
+      animation: fadeUp 0.7s 0.48s both;
+    }
+
+    .vehicle-text {
+      font-size: 0.88rem;
+      color: #b0c4d8;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+    }
+
+    .brand-badge {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: fadeUp 0.7s 0.5s both;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      opacity: 0.7;
+    }
+
+    .brand-text {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card-wrapper">
+    <div class="card">
+      <div class="star-banner">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="star-label">5-Star Driver &nbsp;&bull;&nbsp; 50 Years Experience</div>
+        <div class="tagline">Safe &amp; Reliable — Every Ride, Every Time</div>
+      </div>
+
+      <div class="gold-rule"></div>
+
+      <p class="name">Tom</p>
+      <p class="title">Driver</p>
+      <p class="company">Serving with <span>Sunshine Uber & Lyft</span></p>
+
+      <div class="divider"></div>
+
+      <div class="contacts">
+        <div class="contact-item">
+          <div class="icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <a class="contact-link" href="tel:9198399911">(919) 839-9911</a>
+        </div>
+
+        <div class="contact-item">
+          <div class="icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <a class="contact-link" href="mailto:ytomaleh@aol.com">ytomaleh@aol.com</a>
+        </div>
+      </div>
+
+      <div class="vehicle-row">
+          <div class="icon">
+            <svg viewBox="0 0 24 24"><path d="M5 17H3a2 2 0 01-2-2V9a2 2 0 012-2h1l2-3h10l2 3h1a2 2 0 012 2v6a2 2 0 01-2 2h-2"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="17.5" r="2.5"/></svg>
+          </div>
+          <span class="vehicle-text">2026 Toyota Camry &mdash; Black</span>
+        </div>
+
+      <div class="brand-badge">
+        <div class="brand-dot"></div>
+        <span class="brand-text">Rideshare Professional</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
